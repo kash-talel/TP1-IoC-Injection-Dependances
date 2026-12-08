@@ -23,6 +23,7 @@ TP1/
     └── resources/
         ├── config.txt      (activité 1-2)
         └── config.xml      (activité 1-3)
+captures/               captures d'exécution de chaque activité
 ```
 
 ### Cas d'étude choisi
@@ -90,6 +91,8 @@ MetierIMP metier = new MetierIMP();
 metier.setDao(dao);
 ```
 
+![Exécution PresentationStatique](captures/01-activite-presentationstatique.png)
+
 **Q9. Comment cela illustre le couplage faible ?**
 `MetierIMP` ne connaît que l'interface `IDao`. On peut lui donner n'importe quelle implémentation (une DAO base de données, une DAO web service, une DAO de test qui renvoie une valeur fixe) **sans modifier une seule ligne** de `MetierIMP`. Le couplage entre les couches métier et DAO est donc faible : il passe par un contrat (l'interface), pas par une classe concrète.
 
@@ -108,6 +111,8 @@ metier.MetierIMP
 ```
 
 `PresentationDynamique` lit ces deux lignes, charge les classes par `Class.forName(...)`, les instancie par `getDeclaredConstructor().newInstance()`, puis appelle `setDao` par réflexion (`getMethod("setDao", IDao.class).invoke(...)`). Le code ne manipule que les types `IDao` et `IMetier`.
+
+![Exécution PresentationDynamique](captures/02-activite-presentationdynamique.png)
 
 **Q7. En quoi est-ce de l'injection par instanciation dynamique ?**
 Les classes concrètes ne sont connues qu'**à l'exécution**, à partir de leur nom lu dans un fichier. Le code de présentation ne contient plus aucun `new DaoIMP()` ni import de `DaoIMP`. La dépendance est ensuite injectée dans le métier par un appel réflexif au setter.
@@ -138,6 +143,8 @@ Dépendances ajoutées dans le `pom.xml` : `spring-core`, `spring-context`, `spr
 
 `PresentationAvecSpring` charge le contexte avec `new ClassPathXmlApplicationContext("config.xml")`, puis demande seulement `ctx.getBean("metier", IMetier.class)`.
 
+![Exécution PresentationAvecSpring](captures/03-activite-presentationavecspring.png)
+
 **Q6. Comparaison avec l'activité 1-2**
 Le principe est identique : des noms de classes dans un fichier externe, créés par réflexion. Mais en 1-2 nous avons écrit toute la mécanique nous-mêmes. Ici, Spring la fournit : il crée les beans, résout les références (`ref="dao"`), appelle les setters et gère la portée (singleton par défaut) et le cycle de vie (fermeture du contexte). Le XML décrit aussi explicitement **les liens** entre objets, alors que `config.txt` ne listait que des classes.
 
@@ -156,6 +163,8 @@ Le principe est identique : des noms de classes dans un fichier externe, créés
 - L'attribut `dao` de `MetierIMP` est annoté `@Autowired`.
 
 `PresentationAvecAnnotation` crée un `AnnotationConfigApplicationContext("dao", "metier")` qui **scanne** ces deux packages.
+
+![Exécution PresentationAvecAnnotation](captures/04-activite-presentationavecannotation.png)
 
 **Q5. Comment Spring gère l'injection avec les annotations ?**
 1. Au démarrage, Spring parcourt les packages indiqués et repère les classes annotées `@Component` ou ses spécialisations (`@Repository`, `@Service`, `@Controller`).

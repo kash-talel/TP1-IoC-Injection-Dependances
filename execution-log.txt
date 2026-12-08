@@ -1,0 +1,24 @@
+===== Activité PresentationStatique
+$ java -cp target/classes;<dépendances> presentation.PresentationStatique
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (statique) = 74.3 °F
+===== Activité PresentationDynamique
+$ java -cp target/classes;<dépendances> presentation.PresentationDynamique
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (dynamique) = 74.3 °F
+===== Activité PresentationAvecSpring
+$ java -cp target/classes;<dépendances> presentation.PresentationAvecSpring
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (Spring XML) = 74.3 °F
+===== Activité PresentationAvecAnnotation
+$ java -cp target/classes;<dépendances> presentation.PresentationAvecAnnotation
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (annotations) = 74.3 °F
