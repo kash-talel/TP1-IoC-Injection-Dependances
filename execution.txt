@@ -1,0 +1,20 @@
+### PresentationStatique
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (statique) = 74.3 °F
+### PresentationDynamique
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (dynamique) = 74.3 °F
+### PresentationAvecSpring
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (Spring XML) = 74.3 °F
+### PresentationAvecAnnotation
+[DaoIMP] instanciation
+[MetierIMP] instanciation
+[DaoIMP] lecture du capteur
+Résultat (annotations) = 74.3 °F
